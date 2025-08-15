@@ -1,0 +1,91 @@
+/* Body styling */
+body {
+    font-family: 'Garamond', serif;
+    background: #1a0f0f url('images/blood-drip.gif') repeat-x top;
+    background-size: cover;
+    color: #f5e6e6;
+    text-align: center;
+    padding-top: 60px;
+}
+
+/* Title styling */
+h1 {
+    color: #ff4d4d;
+    text-shadow: 0 0 15px #ff0000;
+    animation: flicker 1.5s infinite;
+}
+
+/* Game container */
+.game-box {
+    background: rgba(0,0,0,0.75);
+    border: 2px solid #ff4d4d;
+    border-radius: 15px;
+    padding: 20px;
+    width: 320px;
+    margin: auto;
+    box-shadow: 0 0 20px #660000;
+}
+
+/* Input field */
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ff4d4d;
+    background: #2b1b1b;
+    color: #fff;
+    width: 80%;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #ff4d4d;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+    margin: 5px;
+}
+
+button:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* Message styling */
+.message {
+    margin-top: 15px;
+    min-height: 40px;
+    font-size: 1.2em;
+}
+
+/* Drink image styling */
+#drinkImage {
+    margin-top: 20px;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #ff0000;
+    display: none;
+}
+
+/* Flicker effect for title */
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 24%, 55% { opacity: 0.5; }
+}
+
+/* Optional shake animation for wrong guesses */
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
