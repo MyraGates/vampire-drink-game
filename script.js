@@ -22,10 +22,10 @@ function startGame() {
 }
 
 function checkGuess() {
-    let guessInput = document.getElementById('guess');
-    let guess = guessInput.value.trim().toLowerCase();
-    let message = document.getElementById('message');
-    let drinkImage = document.getElementById('drinkImage');
+    const guessInput = document.getElementById('guess');
+    const guess = guessInput.value.trim().toLowerCase();
+    const message = document.getElementById('message');
+    const drinkImage = document.getElementById('drinkImage');
 
     if (!guess) {
         message.textContent = "Enter a drink name!";
@@ -39,16 +39,20 @@ function checkGuess() {
         disableGame();
     } else {
         guesses--;
+        guessInput.classList.add('shake');
+        setTimeout(() => guessInput.classList.remove('shake'), 300);
+
         if (guesses > 0) {
             message.innerHTML = "❌ Winter shakes his head. 'Try again.'";
             document.getElementById('guessesLeft').textContent = `Guesses left: ${guesses}`;
         } else {
-            message.innerHTML = `💀 You failed! The drink was "${secretDrink.name}".`;
+            message.innerHTML = `💀 You failed! The drink was "<strong>${secretDrink.name}</strong>".`;
             drinkImage.src = secretDrink.img;
             drinkImage.style.display = "block";
             disableGame();
         }
     }
+
     guessInput.value = "";
 }
 
@@ -57,13 +61,10 @@ function disableGame() {
     document.getElementById('guessBtn').disabled = true;
 }
 
-// Event listeners
 document.getElementById('guessBtn').addEventListener('click', checkGuess);
 document.getElementById('resetBtn').addEventListener('click', startGame);
 document.getElementById('guess').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') checkGuess();
 });
 
-// Start the game on page load
 startGame();
-

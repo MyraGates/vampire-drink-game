@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <title>Drink Guessing Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <h2>Guess the Drink</h2>
-    <input type="text" id="guess" placeholder="Enter drink name">
-    <button id="guessBtn">Guess</button>
-    <button id="resetBtn">Reset</button>
-    <p id="guessesLeft"></p>
-    <p id="message"></p>
-    <img id="drinkImage" src="" alt="Drink Image">
-
+    <div class="game-box">
+        <input type="text" id="guess" list="drinkOptions" placeholder="Enter drink name">
+        <datalist id="drinkOptions">
+            <option value="Bloody Mary">
+            <option value="Red Sangria">
+            <option value="Crimson Espresso">
+            <option value="Midnight Martini">
+            <option value="Cherry Cola">
+            <option value="Tomato Juice">
+        </datalist>
+        <button id="guessBtn">Guess</button>
+        <button id="resetBtn">Reset</button>
+        <p id="guessesLeft"></p>
+        <p id="message" class="message"></p>
+        <img id="drinkImage" src="" alt="Drink Image">
+    </div>
     <script src="script.js"></script>
 </body>
-
 </html>
